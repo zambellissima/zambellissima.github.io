@@ -5136,7 +5136,6 @@ document.addEventListener('click', function (e) {
     e.stopImmediatePropagation();
     window.location.href = u.pathname + u.search;
 }, true);
-
     /* === PROTÓTIPO: botão de tela cheia === */
 (function () {
     var box = document.getElementById("projProto");
