@@ -5136,5 +5136,52 @@ document.addEventListener('click', function (e) {
     e.stopImmediatePropagation();
     window.location.href = u.pathname + u.search;
 }, true);
-    
+
+    /* === PROTÓTIPO: botão de tela cheia === */
+(function () {
+    var box = document.getElementById("projProto");
+    var dev = document.getElementById("projDevice");
+    if (!box || !dev) return;
+
+    var label = box.querySelector(".proto-label");
+    var fs = document.createElement("button");
+    fs.type = "button";
+    fs.className = "proto-fs";
+    fs.textContent = "Fullscreen \u2922";
+    fs.setAttribute("aria-label", "Open prototype in fullscreen");
+    if (label) label.appendChild(fs); else box.insertBefore(fs, dev);
+
+    var exit = document.createElement("button");
+    exit.type = "button";
+    exit.className = "proto-exit";
+    exit.textContent = "\u2715 Exit";
+    exit.setAttribute("aria-label", "Exit fullscreen");
+    box.appendChild(exit);
+
+    function setFull(on) {
+        document.body.classList.toggle("protoFull", on);
+        box.classList.toggle("is-full", on);
+    }
+
+    fs.addEventListener("click", function () {
+        if (!box.querySelector("iframe")) {
+            var start = document.getElementById("projProtoBtn");
+            if (start) start.click();
+        }
+        setFull(true);
+    });
+    exit.addEventListener("click", function () { setFull(false); });
+
+    // ESC sai da tela cheia primeiro (sem fechar o projeto)
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.classList.contains("is-full")) {
+            e.stopImmediatePropagation();
+            setFull(false);
+        }
+    }, true);
+
+    // Fechou o projeto: sai da tela cheia
+    new MutationObserver(function () {
+        if (!document.body.classList.contains("projectShow")) setFull(false);
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
