@@ -5183,4 +5183,5 @@ document.addEventListener('click', function (e) {
     new MutationObserver(function () {
         if (!document.body.classList.contains("projectShow")) setFull(false);
     }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    
 })();
