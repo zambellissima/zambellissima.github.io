@@ -5115,4 +5115,26 @@ var Work = function() {
     document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") closeProject();
     });
+
+    /* Link para a home (logo): recarrega de verdade, sem transição do Barba.
+   Evita o bug dos projetos sem estilo na primeira visita. */
+document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.closest('.project-detail')) return;
+
+    var raw = a.getAttribute('href');
+    if (!raw || raw.charAt(0) === '#') return;
+
+    var u;
+    try { u = new URL(a.href, location.href); } catch (_) { return; }
+    if (u.origin !== location.origin) return;
+
+    // só links que apontam para a home ("/" ou ".../index.html")
+    if (!/(^|\/)(index\.html)?$/.test(u.pathname)) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    window.location.href = u.pathname + u.search;
+}, true);
+    
 })();
