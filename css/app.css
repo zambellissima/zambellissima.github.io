@@ -3167,3 +3167,25 @@ body.ultra-mode .about-close-x {
         left: 20px !important;
     }
 }
+
+@media (max-width: 768px) {
+    /* Menu hambúrguer sempre à direita */
+    .mobile-nav {
+        position: fixed !important;
+        top: 30px !important;
+        right: 20px !important;
+        left: auto !important;
+        z-index: 130 !important;
+    }
+
+    /* Dentro do projeto ou About: menu logo abaixo do X */
+    body.projectShow .mobile-nav,
+    body.aboutShow .mobile-nav {
+        top: 52px !important;
+    }
+
+    /* Logo na camada de baixo do header, para o menu aberto ficar por cima */
+    body .ui a[href*="index.html"] {
+        z-index: -1 !important;
+    }
+}
