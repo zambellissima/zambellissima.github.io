@@ -3145,7 +3145,7 @@ body.ultra-mode .about-close-x {
 /* Celular: X no topo, com o menu hambúrguer logo abaixo */
 @media (max-width: 768px) {
     .project-close-x {
-        top: 90px;
+        top: 4px;
         width: 36px;
         height: 36px;
     }
