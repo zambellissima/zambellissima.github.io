@@ -3141,3 +3141,29 @@ body.night-mode .about-close-x,
 body.ultra-mode .about-close-x {
     color: #ffffff;               /* temas night e ultra */
 }
+
+/* Celular: X no topo, com o menu hambúrguer logo abaixo */
+@media (max-width: 768px) {
+    .project-close-x {
+        top: 4px;
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Home: logo embaixo, como no computador (acima da barra do navegador do iPhone) */
+    body:not(.navTop) .ui a[href*="index.html"] {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 100px !important;
+        left: 20px !important;
+    }
+
+    /* Projeto ou About aberto: logo um pouco mais baixo, fora do botão de tema */
+    body.navTop .ui a[href*="index.html"] {
+        position: fixed !important;
+        top: 56px !important;
+        left: 20px !important;
+    }
+}
