@@ -3189,3 +3189,7 @@ body.ultra-mode .about-close-x {
         z-index: -1 !important;
     }
 }
+
+@media (max-width: 768px) {
+    body .project-close-x { top: 4px !important; }
+}
