@@ -5136,4 +5136,42 @@ document.addEventListener('click', function (e) {
     e.stopImmediatePropagation();
     window.location.href = u.pathname + u.search;
 }, true);
+
+    /* === PROTÓTIPO NO CELULAR: abre no Figma em vez de embutir === */
+try {
+    (function () {
+        var btn = document.getElementById("projProtoBtn");
+        if (!btn) return;
+        var hint = btn.parentNode ? btn.parentNode.querySelector("span") : null;
+        var mq = window.matchMedia("(max-width: 768px), (pointer: coarse)");
+        var origBtn = btn.textContent;
+        var origHint = hint ? hint.textContent : "";
+
+        function applyLabels() {
+            btn.textContent = mq.matches ? "Click to prototype \u2197" : origBtn;
+            if (hint) hint.textContent = mq.matches ? "Opens in Figma" : origHint;
+        }
+        applyLabels();
+        if (mq.addEventListener) mq.addEventListener("change", applyLabels);
+
+        function figmaLink() {
+            try {
+                var u = new URL(currentProto);
+                if (u.hostname === "embed.figma.com") u.hostname = "www.figma.com";
+                u.searchParams.delete("embed-host");
+                return u.toString();
+            } catch (_) { return currentProto; }
+        }
+
+        document.addEventListener("click", function (e) {
+            if (!mq.matches) return;
+            if (!(e.target.closest && e.target.closest("#projProtoBtn"))) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            window.open(figmaLink(), "_blank", "noopener");
+        }, true);
+    })();
+} catch (err) {
+    console.error("prototype mobile link:", err);
+}
 })();
