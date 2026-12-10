@@ -3193,3 +3193,24 @@ body.ultra-mode .about-close-x {
 @media (max-width: 768px) {
     body .project-close-x { top: 10px !important; }
 }
+
+/* === PROTÓTIPO: prévia desfocada === */
+.proto-cover { overflow: hidden; }
+
+.proto-preview {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(9px) brightness(0.55);
+    transform: scale(1.05);
+    pointer-events: none;
+}
+
+.proto-cover > *:not(.proto-preview) {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+}
+
+.proto-cover button { border-color: #fff; }
