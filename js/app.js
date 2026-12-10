@@ -5180,8 +5180,8 @@ try {
     (function () {
         // Chave = trecho do link do Figma · Valor = imagem em /img
         var PREVIEWS = {
-            "MUSCLE-WAY": "img.prev-muscle-way.png",
-            "AGROVALE": "img.prev-agrovale.png"
+            "MUSCLE-WAY": "img/prev-muscle-way.png",
+            "AGROVALE": "img/prev-agrovale.png"
         };
 
         var cover = document.querySelector("#projScreen .proto-cover");
