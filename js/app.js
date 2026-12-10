@@ -5174,4 +5174,39 @@ try {
 } catch (err) {
     console.error("prototype mobile link:", err);
 }
+
+    /* === PROTÓTIPO: prévia desfocada atrás do botão === */
+try {
+    (function () {
+        // Chave = trecho do link do Figma · Valor = imagem em /img
+        var PREVIEWS = {
+            "MUSCLE-WAY": "img.prev-muscle-way.png",
+            "AGROVALE": "img.prev-agrovale.png"
+        };
+
+        var cover = document.querySelector("#projScreen .proto-cover");
+        if (!cover) return;
+
+        var layer = document.createElement("div");
+        layer.className = "proto-preview";
+        cover.insertBefore(layer, cover.firstChild);
+
+        function apply() {
+            var src = "";
+            var url = typeof currentProto === "string" ? currentProto : "";
+            Object.keys(PREVIEWS).forEach(function (k) {
+                if (url.indexOf(k) !== -1) src = PREVIEWS[k];
+            });
+            layer.style.backgroundImage = src ? 'url("' + src + '")' : "none";
+            layer.style.display = src ? "" : "none";
+        }
+
+        new MutationObserver(function () {
+            if (document.body.classList.contains("projectShow")) setTimeout(apply, 0);
+        }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+        apply();
+    })();
+} catch (err) {
+    console.error("prototype preview:", err);
+}
 })();
