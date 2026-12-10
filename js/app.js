@@ -5148,7 +5148,7 @@ try {
         var origHint = hint ? hint.textContent : "";
 
         function applyLabels() {
-            btn.textContent = mq.matches ? "Click to PROTOTYPE \u2197" : origBtn;
+            btn.textContent = mq.matches ? "Click to PROTOTYPE ↗︎" : origBtn;
             if (hint) hint.textContent = mq.matches ? "Opens in Figma" : origHint;
         }
         applyLabels();
